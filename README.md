@@ -16,13 +16,13 @@ Procure por `← TROQUE` em qualquer arquivo (no VS Code: Ctrl+Shift+F).
 
 | O que trocar | Onde |
 |---|---|
-| Nome da empresa, slogan, e-mail, telefone, redes, menu | `public/js/config.js` |
-| Imagem do logo e ícone da aba | substitua `public/img/logo.svg` (ou mude `logo` em `config.js`) |
-| Cores e fonte | topo de `public/css/style.css` |
+| Nome da empresa, slogan, e-mail, telefone, redes, menu | `pages/js/config.js` |
+| Imagem do logo e ícone da aba | substitua `pages/img/logo.svg` (ou mude `logo` em `config.js`) |
+| Cores e fonte | topo de `pages/css/style.css` |
 | Chave secreta e porta | `.env` |
 | Banco de dados | `server/db.js` (mantenha as 3 funções) |
 | Nova rota da API | `server/server.js` (veja o exemplo `/api/perfil`) |
-| Nova página | copie `public/painel.html`; use `data-protegida` no `<body>` se for restrita |
+| Nova página | copie `pages/painel.html`; use `data-protegida` no `<body>` se for restrita |
 
 ## Estrutura
 
@@ -33,7 +33,7 @@ server/
   db.js                armazenamento de usuários
   routes/auth.js       cadastro, login, logout, me
   middleware/auth.js   exigeLogin (protege rotas)
-public/
+pages/
   *.html               páginas
   css/style.css        estilos
   js/config.js         dados da empresa
