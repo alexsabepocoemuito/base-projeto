@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel</title><!-- o js/layout.js troca por "Painel | Nome da Empresa" -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.svg"><!-- ← TROQUE: ícone da aba (pode ser o mesmo logo) -->
+</head>
+<body data-titulo="Painel" data-protegida>
+  <!-- Cabeçalho: nasce vazio e o js/layout.js preenche com logo e menu (dados em js/config.js) -->
+  <header id="site-header" class="cabecalho"></header>
+  <!-- data-protegida (no <body>): sem login, o layout.js manda a pessoa para login.html -->
+  <!-- O span abaixo nasce vazio: o js/painel.js escreve o nome do usuário nele -->
+  <main class="container hero">
+    <h1>Olá, <span id="nome-usuario"></span></h1>
+    <p>Página protegida: só aparece para quem fez login. Coloque aqui a área restrita do seu projeto.</p>
+  </main>
+  <!-- Rodapé: também preenchido pelo js/layout.js -->
+  <footer id="site-footer" class="rodape"></footer>
+  <!-- A ORDEM importa: config.js (dados) > auth.js (função api) > layout.js (usa os dois) -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <!-- Código só desta página -->
+  <script src="js/painel.js"></script>
+</body>
+</html>

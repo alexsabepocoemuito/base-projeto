@@ -1,0 +1,244 @@
+/* ===== CORES E MEDIDAS — ← TROQUE aqui as cores da marca ===== */
+:root {
+  --cor-primaria: #1f6feb;
+  --cor-primaria-texto: #ffffff;
+  --cor-fundo: #ffffff;
+  --cor-superficie: #f6f8fa;
+  --cor-texto: #1f2328;
+  --cor-texto-suave: #59636e;
+  --cor-borda: #d1d9e0;
+  --cor-erro: #c62828;
+  --raio: 8px;
+  --largura: 1080px;
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* ← TROQUE se usar outra fonte */
+}
+
+/* Modo escuro: vale só para quem usa o sistema em tema escuro (só redefine as variáveis) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #0f1318;
+    --cor-superficie: #171c23;
+    --cor-texto: #e6e9ee;
+    --cor-texto-suave: #9aa4b2;
+    --cor-borda: #2c333d;
+    --cor-erro: #ff7b72;
+  }
+}
+
+
+/*==============================================================================================*/
+/* ===== BASE ===== */
+/* Largura e altura passam a incluir borda e espaçamento: facilita as contas de tamanho */
+* {
+  box-sizing: border-box;
+}
+
+/* body em coluna com altura mínima da tela: o <main> cresce (flex: 1) e empurra o rodapé para o fim */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fonte);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+/* Centraliza o conteúdo e limita a largura; em tela pequena sobra 1rem de cada lado */
+.container {
+  width: min(100% - 2rem, var(--largura));
+  margin-inline: auto;
+}
+
+a {
+  color: var(--cor-primaria);
+}
+
+/* Contorno visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+
+/*==============================================================================================*/
+/* ===== CABEÇALHO ===== */
+.cabecalho {
+  border-bottom: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+}
+
+.cabecalho .container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 64px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.marca img {
+  height: 36px; /* ← AJUSTE o tamanho do logo aqui */
+  width: auto;
+}
+
+/* margin-left: auto empurra o menu para a direita do cabeçalho */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.menu a:not(.botao) {
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.menu a:not(.botao):hover {
+  color: var(--cor-primaria);
+}
+
+
+/*==============================================================================================*/
+/* ===== BOTÕES ===== */
+/* Estilo de botão: serve para <button> e para <a class="botao"> */
+.botao {
+  display: inline-block;
+  padding: .5rem 1rem;
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  background: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao:hover {
+  filter: brightness(1.1);
+}
+
+.botao:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.botao-sec {
+  background: transparent;
+  color: var(--cor-primaria);
+}
+
+
+/*==============================================================================================*/
+/* ===== PÁGINAS ===== */
+.hero {
+  padding: 4rem 0;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.hero p {
+  max-width: 60ch;
+  color: var(--cor-texto-suave);
+}
+
+
+/*==============================================================================================*/
+/* ===== FORMULÁRIOS (login / cadastro) ===== */
+/* Caixa dos formulários de login e cadastro */
+.cartao {
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+
+.cartao h1 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.cartao label {
+  display: block;
+  margin: 1rem 0 .25rem;
+  font-weight: 600;
+}
+
+.cartao input {
+  width: 100%;
+  padding: .6rem .75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.cartao .botao {
+  width: 100%;
+  margin-top: .5rem;
+}
+
+/* min-height reserva o espaço da mensagem de erro: o formulário não "pula" quando ela aparece */
+.erro {
+  color: var(--cor-erro);
+  min-height: 1.5em;
+  margin: .75rem 0 0;
+}
+
+.nota {
+  color: var(--cor-texto-suave);
+  text-align: center;
+  margin-bottom: 0;
+}
+
+
+/*==============================================================================================*/
+/* ===== RODAPÉ ===== */
+.rodape {
+  border-top: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  padding: 2rem 0;
+  color: var(--cor-texto-suave);
+  font-size: .9rem;
+}
+
+/* Colunas que se reorganizam sozinhas conforme a largura da tela (sem regras separadas para celular) */
+.rodape-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.rodape .redes {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.rodape .copy {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cor-borda);
+}

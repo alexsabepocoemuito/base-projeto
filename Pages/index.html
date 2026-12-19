@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início</title><!-- o js/layout.js troca por "Início | Nome da Empresa" -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.svg"><!-- ← TROQUE: ícone da aba (pode ser o mesmo logo) -->
+</head>
+<body data-titulo="Início">
+  <!-- Cabeçalho: nasce vazio e o js/layout.js preenche com logo e menu (dados em js/config.js) -->
+  <header id="site-header" class="cabecalho"></header>
+  <!-- data-site="nome": o layout.js troca o texto do span pelo nome da empresa (config.js) -->
+  <main class="container hero">
+    <h1>Bem-vindo à <span data-site="nome">Nome da Empresa</span></h1>
+    <p>Esta é a página inicial. Troque este texto pelo conteúdo do seu projeto.</p>
+  </main>
+  <!-- Rodapé: também preenchido pelo js/layout.js -->
+  <footer id="site-footer" class="rodape"></footer>
+  <!-- A ORDEM importa: config.js (dados) > auth.js (função api) > layout.js (usa os dois) -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>

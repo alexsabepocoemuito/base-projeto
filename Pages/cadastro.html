@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta</title>       <!-- o js/layout.js troca por "Criar conta | Nome da Empresa" -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.svg">      <!-- ← TROQUE: ícone da aba (pode ser o mesmo logo) -->
+</head>
+<body data-titulo="Criar conta">
+  <!-- Cabeçalho: nasce vazio e o js/layout.js preenche com logo e menu (dados em js/config.js) -->
+  <header id="site-header" class="cabecalho"></header>
+  <main class="container">
+    <!-- data-auth faz o js/auth.js assumir este formulário e enviar os dados para /api/auth/cadastro -->
+    <form class="cartao" data-auth="cadastro">
+      <h1>Criar conta</h1>
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" type="text" autocomplete="name" required minlength="2">
+      <!-- label for="x" liga o texto ao campo de id="x"; name="x" é a chave do dado enviado -->
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="senha">Senha (mínimo 8 caracteres)</label>
+      <input id="senha" name="senha" type="password" autocomplete="new-password" required minlength="8" maxlength="72">
+      <label for="confirmar">Repita a senha</label>
+      <input id="confirmar" name="confirmar" type="password" autocomplete="new-password" required>
+      <!-- Aqui aparecem as mensagens de erro (role="alert" faz leitores de tela anunciarem) -->
+      <p class="erro" role="alert"></p>
+      <button type="submit" class="botao">Criar conta</button>
+      <p class="nota">Já tem conta? <a href="login.html">Entrar</a></p>
+    </form>
+  </main>
+  <!-- Rodapé: também preenchido pelo js/layout.js -->
+  <footer id="site-footer" class="rodape"></footer>
+  <!-- A ORDEM importa: config.js (dados) > auth.js (função api) > layout.js (usa os dois) -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+</body>
+</html>
